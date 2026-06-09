@@ -6,9 +6,7 @@ import com.example.studentmanagement.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 public class StudentController {
@@ -16,11 +14,21 @@ public class StudentController {
     @Autowired
     StudentService studentService;
 
-    @PostMapping("/students")
+    @PostMapping("/student")
     public ResponseEntity<CommonDto<StudentDto>> insert(@RequestBody StudentDto studentDto){
 
         CommonDto<StudentDto> studentDtoCommonDto = studentService.insert(studentDto);
 
         return  new ResponseEntity<>(studentDtoCommonDto, HttpStatus.CREATED);
     }
+
+    @GetMapping("/student/{id}")
+    public ResponseEntity<CommonDto<StudentDto>> getStudentById(@PathVariable Long id){
+
+        CommonDto<StudentDto> studentDtoCommonDto = studentService.getStudentById(id);
+
+        return new ResponseEntity<>(studentDtoCommonDto,HttpStatus.OK);
+    }
+
+
 }

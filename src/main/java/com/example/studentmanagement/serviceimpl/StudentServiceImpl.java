@@ -8,6 +8,8 @@ import com.example.studentmanagement.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Optional;
+
 @Service
 public class StudentServiceImpl implements StudentService {
 
@@ -34,6 +36,34 @@ public class StudentServiceImpl implements StudentService {
             studentDtoCommonDto.setMeassage(e.toString());
             studentDtoCommonDto.setStatus("Failed");
         }
+        return studentDtoCommonDto;
+    }
+
+    @Override
+    public CommonDto<StudentDto> getStudentById(Long id) {
+
+        CommonDto<StudentDto> studentDtoCommonDto = new CommonDto<>();
+
+        try{
+
+          Optional<StudentEntity>  optional= studentRepository.findById(id);
+          StudentEntity entity = optional.get();
+
+          StudentDto studentDto = new StudentDto();
+          studentDto.setStudentName(entity.getStudentName());
+          studentDto.setStudentAge(entity.getStudentAge());
+          studentDto.setStudentMarks(entity.getStudentMarks());;
+          studentDto.setStudentDepartment(entity.getStudentDepartment());
+
+          studentDtoCommonDto.setData(studentDto);
+
+          studentDtoCommonDto.setMeassage("Student data fetched successfully");
+
+        } catch (Exception e) {
+          studentDtoCommonDto.setMeassage(e.toString());
+        }
+
+
         return studentDtoCommonDto;
     }
 }
