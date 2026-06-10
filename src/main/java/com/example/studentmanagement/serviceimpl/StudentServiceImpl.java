@@ -8,6 +8,8 @@ import com.example.studentmanagement.service.StudentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -65,5 +67,64 @@ public class StudentServiceImpl implements StudentService {
 
 
         return studentDtoCommonDto;
+    }
+
+    @Override
+    public CommonDto<StudentDto> getStudentByName(String name) {
+
+        CommonDto<StudentDto> studentDtoCommonDto = new CommonDto<>();
+        try{
+          StudentEntity entity =  studentRepository.getStudentByName(name);
+
+            StudentDto studentDto = new StudentDto();
+            studentDto.setStudentName(entity.getStudentName());
+            studentDto.setStudentAge(entity.getStudentAge());
+            studentDto.setStudentMarks(entity.getStudentMarks());;
+            studentDto.setStudentDepartment(entity.getStudentDepartment());
+
+
+            studentDtoCommonDto.setData(studentDto);
+
+            studentDtoCommonDto.setMeassage("Student data fetched successfully");
+
+        } catch (Exception e) {
+            studentDtoCommonDto.setMeassage(e.toString());
+        }
+
+
+        return studentDtoCommonDto;
+    }
+
+    @Override
+    public CommonDto<StudentDto> getStudents() {
+
+        CommonDto<StudentDto> studentDtoCommonDto = new CommonDto<>();
+        try{
+            List<StudentEntity> studentEntities = studentRepository.findAll();
+
+            List<StudentDto> studentDtos = new ArrayList<>();
+
+            for (StudentEntity entity : studentEntities){
+
+                StudentDto studentDto = new StudentDto();
+                studentDto.setStudentName(entity.getStudentName());
+                studentDto.setStudentAge(entity.getStudentAge());
+                studentDto.setStudentMarks(entity.getStudentMarks());;
+                studentDto.setStudentDepartment(entity.getStudentDepartment());
+
+                studentDtos.add(studentDto);
+
+
+                studentDtoCommonDto.setDataList(studentDtos);
+
+                studentDtoCommonDto.setMeassage("Student data fetched successfully");
+            }
+
+
+        } catch (Exception e) {
+            studentDtoCommonDto.setMeassage(e.toString());
+        }
+
+   return studentDtoCommonDto;
     }
 }
