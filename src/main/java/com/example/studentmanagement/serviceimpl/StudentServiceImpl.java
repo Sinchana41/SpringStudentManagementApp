@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 @Service
 public class StudentServiceImpl implements StudentService {
@@ -32,6 +33,8 @@ public class StudentServiceImpl implements StudentService {
             student.setStudentDepartment(studentDto.getStudentDepartment());
 
             studentRepository.save(student);
+
+
 
             studentDtoCommonDto.setMeassage("Data inserted successfully");
         } catch (Exception e) {
@@ -126,5 +129,52 @@ public class StudentServiceImpl implements StudentService {
         }
 
    return studentDtoCommonDto;
+    }
+
+    @Override
+    public CommonDto<StudentDto> updateStudentById(Long id, StudentDto studentDto) {
+        CommonDto<StudentDto> studentDtoCommonDto = new CommonDto<>();
+        try{
+
+          Optional<StudentEntity> optional = studentRepository.findById(id);
+
+          StudentEntity entity = optional.get();
+
+          if(optional.isPresent()){
+
+              entity.setStudentName(studentDto.getStudentName());
+              entity.setStudentAge(studentDto.getStudentAge());
+              entity.setStudentMarks(studentDto.getStudentMarks());
+              entity.setStudentDepartment(studentDto.getStudentDepartment());
+              studentRepository.save(entity);
+          }
+        studentDtoCommonDto.setMeassage("Data updated successfully");
+        } catch (Exception e) {
+           studentDtoCommonDto.setMeassage(e.toString());
+        }
+        return studentDtoCommonDto;
+    }
+
+    @Override
+    public CommonDto<StudentDto> deleteStudentById(Long id) {
+
+       CommonDto<StudentDto>   studentDtoCommonDto = new CommonDto<>();
+       try{
+           Optional<StudentEntity> optional = studentRepository.findById(id);
+
+           StudentEntity entity = optional.get();
+
+           if(optional.isPresent()){
+               studentRepository.delete(entity);
+
+               studentDtoCommonDto.setMeassage("data deleted successfully");
+           }
+
+
+       }catch (Exception e){
+           studentDtoCommonDto.setMeassage(e.toString());
+       }
+
+        return studentDtoCommonDto;
     }
 }

@@ -45,4 +45,21 @@ public class StudentController {
 
         return  new ResponseEntity<>(studentDtoCommonDto,HttpStatus.OK);
     }
+
+    @PutMapping("/student/{id}")
+    public ResponseEntity<CommonDto<StudentDto>> updateStudentById(@PathVariable Long id,@RequestBody StudentDto studentDto){
+
+        CommonDto<StudentDto> studentDtoCommonDto = studentService.updateStudentById(id,studentDto);
+
+        return new ResponseEntity<>(studentDtoCommonDto,HttpStatus.OK);
+    }
+
+
+    @DeleteMapping("student/{id}")
+    public ResponseEntity<CommonDto<StudentDto>> deleteStudentById(@PathVariable Long id){
+
+        CommonDto<StudentDto> studentDtoCommonDto = studentService.deleteStudentById(id);
+
+        return  new ResponseEntity<>(studentDtoCommonDto,HttpStatus.OK);
+    }
 }
